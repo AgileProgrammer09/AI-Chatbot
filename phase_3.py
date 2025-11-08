@@ -126,7 +126,7 @@ def create_new_chat(name="New Chat"):
     r = requests.post(f"{API_BASE}/new_chat", json={"name": name})
     r.raise_for_status()
     return r.json()
-# --------------------- SIDEBAR ---------------------
+#  SIDEBAR 
 st.sidebar.title("💬 Chat History")
 if "current_chat_id" not in st.session_state:
     st.session_state.current_chat_id = None
@@ -172,19 +172,6 @@ else:
         ]
 
 
-
-
-
-
-
-# file_content = upload_and_process_file()  # Will show file uploader and get content or None
-
-# if file_content:
-#     file_context = f"\nThe user has uploaded a file. File contents are:\n{file_content[:3000]}"
-# else:
-#     file_context = ""
-
-
 st.title('Ask Thinkron!')
 message = st.chat_message("👽")
 message.write("Hello human 👋, I am Thinkron, your AI assistant. How can I help you today?")
@@ -192,8 +179,6 @@ message.write("Hello human 👋, I am Thinkron, your AI assistant. How can I hel
 # Chat history
 if 'messages' not in st.session_state:
     st.session_state.messages = []
-
-
 
 
 # Display past messages
@@ -204,11 +189,53 @@ for message in st.session_state.messages:
 prompt = st.chat_input('Type your question here...',accept_file=True, file_type=["jpg", "jpeg", "png", "pdf"])
 
 if prompt:
-    # Extract text safely, fallback to the value itself (handles both v1/v2 Streamlit)
     text = prompt.text if hasattr(prompt, "text") else prompt
     st.chat_message('user').markdown(text)
     st.session_state.messages.append({'role': 'user', 'content': text})
     save_message(st.session_state.username, 'user', text)
+
+
+
+# from gtts import gTTS
+# import io
+# import whisper  
+
+# audio_value = st.audio_input("Record a voice message for the chatbot")
+
+# if audio_value:
+#     with open("temp_audio.wav", "wb") as f:
+#         f.write(audio_value.getbuffer())
+
+#     # Run Whisper to transcribe
+#     model = whisper.load_model("base")
+#     transcribed = model.transcribe("temp_audio.wav")
+#     user_text = transcribed["text"]
+#     st.write("You said:", user_text)
+
+#     bot_reply = f"You asked: {user_text}"
+
+#     tts = gTTS(bot_reply, lang='en')
+#     audio_bytes = io.BytesIO()
+#     tts.write_to_fp(audio_bytes)
+#     audio_bytes.seek(0)
+#     st.audio(audio_bytes, format='audio/mp3')
+
+
+
+
+
+import streamlit as st
+from gtts import gTTS
+import io
+
+text = st.text_input("Say something (as text for test):")
+if text:
+    tts = gTTS(text, lang='en')
+    audio_bytes = io.BytesIO()
+    tts.write_to_fp(audio_bytes)
+    audio_bytes.seek(0)
+    st.audio(audio_bytes, format='audio/mp3')
+
 
 
 
